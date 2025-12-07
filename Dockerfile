@@ -13,6 +13,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     ca-certificates \
     curl \
+    libicu-dev \
     postgresql-server-dev-${PG_VERSION} \
     && rm -rf /var/lib/apt/lists/*
 
@@ -28,6 +29,7 @@ RUN curl -sSL "https://github.com/pgbigm/pg_bigm/archive/refs/tags/v${PG_BIGM_VE
 RUN apt-get purge -y --auto-remove \
     build-essential \
     curl \
+    libicu-dev \
     postgresql-server-dev-${PG_VERSION} \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
